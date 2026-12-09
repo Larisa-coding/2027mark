@@ -34,11 +34,18 @@
 }
 
 .hint {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 42px;
   display: block;
-  max-width: 26ch;
-  color: var(--muted);
-  font-size: 0.86rem;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: rgba(7, 18, 40, 0.78);
+  color: var(--snow);
+  font-size: 0.82rem;
   opacity: 0;
+  pointer-events: none;
 }
 
 .house:hover .hint,

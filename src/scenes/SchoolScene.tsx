@@ -32,9 +32,16 @@ export const SchoolScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
 
   return (
     <SceneFrame kicker={quiz.kicker} title={quiz.title} subtitle={quiz.subtitle} onBack={onExit}>
-      {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
-      <div className={styles.room}>
-        <div className={styles.garland} aria-hidden="true">
+      <div className={styles.stage}>
+        <div className={styles.classroom} aria-hidden="true">
+          <span className={styles.window} />
+          <span className={styles.board}>5 вопросов</span>
+          <span className={styles.desk} />
+          <span className={styles.deskMid} />
+          <span className={styles.deskRight} />
+        </div>
+        <div className={styles.garland}>
+          <span className={styles.wire} aria-hidden="true" />
           {Array.from({ length: 5 }, (_, index) => (
             <span
               key={index}
@@ -47,11 +54,14 @@ export const SchoolScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
         <p className="sr-only" aria-live="polite">
           {bulbsLabel(lit)}
         </p>
-        <div className={styles.board} aria-hidden="true">
-          5 вопросов
+        <div className={styles.dock}>
+          {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
+          {!reward && (
+            <QuizEngine questions={quiz.questions} onCorrect={handleCorrect} onFinished={handleFinished} />
+          )}
         </div>
       </div>
-      {reward ? (
+      {reward && (
         <RewardModal
           rewardId={quiz.rewardId}
           title={quiz.resultTitle}
@@ -59,8 +69,6 @@ export const SchoolScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
           actionLabel={quiz.returnLabel}
           onAction={onExit}
         />
-      ) : (
-        <QuizEngine questions={quiz.questions} onCorrect={handleCorrect} onFinished={handleFinished} />
       )}
     </SceneFrame>
   );

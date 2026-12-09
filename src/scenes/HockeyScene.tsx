@@ -32,14 +32,33 @@ export const HockeyScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
 
   return (
     <SceneFrame kicker={quiz.kicker} title={quiz.title} subtitle={quiz.subtitle} onBack={onExit}>
-      {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
-      <div className={styles.rink} aria-hidden="true">
-        <span className={styles.goalLeft} />
-        <span className={styles.goalRight} />
-        <span className={styles.faceoff} />
-        <span key={shotKey} className={cls(styles.puck, shotKey > 0 && styles.shot)} data-testid="puck" />
+      <div className={styles.stage}>
+        <div className={styles.arena} aria-hidden="true">
+          <span className={styles.lights}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <div className={styles.rink}>
+            <span className={styles.blueLineLeft} />
+            <span className={styles.blueLineRight} />
+            <span className={styles.centerLine} />
+            <span className={styles.circleLeft} />
+            <span className={styles.circleRight} />
+            <span className={styles.faceoff} />
+            <span className={styles.goalLeft} />
+            <span className={styles.goalRight} />
+            <span key={shotKey} className={cls(styles.puck, shotKey > 0 && styles.shot)} data-testid="puck" />
+          </div>
+        </div>
+        <div className={styles.dock}>
+          {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
+          {!reward && (
+            <QuizEngine questions={quiz.questions} onCorrect={handleCorrect} onFinished={handleFinished} />
+          )}
+        </div>
       </div>
-      {reward ? (
+      {reward && (
         <RewardModal
           rewardId={quiz.rewardId}
           title={quiz.resultTitle}
@@ -47,8 +66,6 @@ export const HockeyScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
           actionLabel={quiz.returnLabel}
           onAction={onExit}
         />
-      ) : (
-        <QuizEngine questions={quiz.questions} onCorrect={handleCorrect} onFinished={handleFinished} />
       )}
     </SceneFrame>
   );

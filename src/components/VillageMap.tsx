@@ -83,6 +83,16 @@ export const VillageMap = ({
       <div className={cls(styles.scene, layout === 'poster' ? styles.scenePoster : styles.sceneExplore)}>
         <Snowfall />
         <span className={styles.moon} aria-hidden="true" />
+        <div className={styles.ground} aria-hidden="true" />
+        <div className={styles.driftA} aria-hidden="true" />
+        <div className={styles.driftB} aria-hidden="true" />
+        <div className={styles.driftC} aria-hidden="true" />
+        <svg className={styles.pines} viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,120 28,28 56,120" fill="#0c3324" />
+          <polygon points="40,120 72,46 104,120" fill="#145c38" />
+          <polygon points="900,120 934,20 968,120" fill="#0c3324" />
+          <polygon points="948,120 980,40 1012,120" fill="#145c38" />
+        </svg>
         <svg className={styles.paths} viewBox="0 0 1000 700" aria-hidden="true">
           <path d="M90 230 C 230 300, 340 250, 500 320 S 760 420, 930 250" />
           <path d="M120 520 C 280 470, 420 560, 690 500" />

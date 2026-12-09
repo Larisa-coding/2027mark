@@ -1,80 +1,162 @@
-.replay {
-  margin: 0 8px 8px;
-  color: var(--amber-2);
-  font-weight: 700;
+.stage {
+  position: relative;
+  min-height: 640px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #071428;
+}
+
+.arena {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 30% at 50% 0%, rgba(255, 241, 196, 0.28), transparent 70%),
+    linear-gradient(180deg, #10284a, #071428 46%);
+}
+
+.lights {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 4px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.lights i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff1c4;
+  box-shadow: 0 0 14px 5px rgba(255, 214, 120, 0.85);
+}
+
+.lights i::after {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 14px;
+  margin: 14px auto 0;
+  background: #d7e4f2;
 }
 
 .rink {
-  position: relative;
-  height: 200px;
-  margin: 8px;
-  border-radius: 90px;
-  overflow: hidden;
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 36px;
+  height: 250px;
+  border-radius: 12px;
   background:
-    linear-gradient(#f7fbff, transparent 28%),
-    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 255, 255, 0.35) 22px 24px),
-    linear-gradient(180deg, #e7f7ff, #8ecae6 55%, #f4fbff);
-  box-shadow: inset 0 0 0 8px rgba(180, 40, 40, 0.8);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 22%),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(255, 255, 255, 0.28) 18px 20px),
+    linear-gradient(180deg, #f7fbff, #9fd6ef 70%, #e7f4fb);
+  box-shadow:
+    0 0 0 8px #f4fbff,
+    0 0 0 16px #c44545,
+    0 0 0 22px #d7e4f2,
+    0 18px 0 #1a3a62;
 }
 
-.rink::before {
-  content: "";
+.centerLine,
+.blueLineLeft,
+.blueLineRight {
   position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: rgba(255, 255, 255, 0.8);
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
 }
+
+.centerLine {
+  left: 50%;
+  background: #c44545;
+}
+
+.blueLineLeft { left: 32%; background: #2f6fbf; }
+.blueLineRight { right: 32%; background: #2f6fbf; }
+
+.faceoff,
+.circleLeft,
+.circleRight {
+  position: absolute;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.faceoff {
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+}
+
+.circleLeft,
+.circleRight {
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border-color: #c44545;
+}
+
+.circleLeft { left: 18%; }
+.circleRight { right: 18%; }
 
 .goalLeft,
 .goalRight {
   position: absolute;
   top: 50%;
-  width: 46px;
-  height: 72px;
+  width: 36px;
+  height: 78px;
   transform: translateY(-50%);
   background:
-    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.55) 5px 6px),
-    repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, 0.55) 5px 6px);
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.7) 5px 6px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, 0.7) 5px 6px);
 }
 
 .goalLeft {
-  left: 10px;
-  border: 3px solid #f4fbff;
+  left: 6px;
+  border: 3px solid #f7fbff;
   border-left: 0;
 }
 
 .goalRight {
-  right: 10px;
-  border: 3px solid #f4fbff;
+  right: 6px;
+  border: 3px solid #f7fbff;
   border-right: 0;
-}
-
-.faceoff {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 54px;
-  height: 54px;
-  margin: -27px 0 0 -27px;
-  border: 3px solid rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
 }
 
 .puck {
   position: absolute;
-  left: 22%;
+  left: 24%;
   top: 46%;
   width: 28px;
   height: 16px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #555, #111 70%);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  background: radial-gradient(circle at 40% 35%, #666, #111 70%);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
 }
 
 .shot {
   animation: puck-shot 0.7s ease-in forwards;
+}
+
+.dock {
+  position: relative;
+  z-index: 2;
+  margin: 200px 8px 12px;
+  border-radius: 18px;
+  background: rgba(7, 18, 40, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.replay {
+  margin: 0;
+  padding: 12px 16px 0;
+  color: var(--amber-2);
+  font-weight: 700;
 }
 
 @keyframes puck-shot {
@@ -83,4 +165,9 @@
     top: 42%;
     transform: scale(0.75);
   }
+}
+
+@media (min-width: 800px) {
+  .rink { height: 300px; left: 48px; right: 48px; }
+  .dock { margin-top: 250px; }
 }
