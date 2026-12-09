@@ -260,10 +260,6 @@ export const VoxelPlot = ({ onReady }: VoxelPlotProps) => {
 
   return (
     <div className={styles.plot} onKeyDown={handleKey} tabIndex={0} aria-label="Мир кубов">
-      <p className={styles.lead}>
-        Марк, поставь зимний дворец или маленький городок. Клик по грани ставит блок, кнопка «Сломать» убирает его.
-        Тяни вид, как камеру.
-      </p>
       <ul className={styles.checks}>
         {CHECKS.map((item) => (
           <li key={item.id} data-testid={`check-${item.id}`} data-done={check[item.id] ? 'true' : 'false'}>

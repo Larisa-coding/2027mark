@@ -70,7 +70,7 @@ export const HomeScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => {
   const sillStep = CLUE_ORDER.indexOf('sill');
 
   return (
-    <SceneFrame kicker={COPY.pageTitle} title={COPY.secretTitle} subtitle={COPY.secretSubtitle} onBack={onExit}>
+    <SceneFrame title={COPY.secretTitle} onBack={onExit}>
       {alreadyDone && <p className={styles.replay}>{COPY.roomReplay}</p>}
       <InteractiveRoom guideSill={step >= sillStep && !finale} noteFresh={step === 0} onPick={handlePick} />
       {clue && <ClueModal text={clue} onClose={handleCloseClue} />}

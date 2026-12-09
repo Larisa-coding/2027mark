@@ -3,27 +3,21 @@ import { COPY } from '../data/copy';
 import styles from './SceneFrame.module.css';
 
 type SceneFrameProps = {
-  kicker?: string;
   title: string;
-  subtitle?: string;
   onBack: () => void;
   children: ReactNode;
 };
 
-export const SceneFrame = ({ kicker, title, subtitle, onBack, children }: SceneFrameProps) => {
+export const SceneFrame = ({ title, onBack, children }: SceneFrameProps) => {
   const handleBack = () => onBack();
 
   return (
     <main className={styles.frame}>
-      <header className={styles.header}>
+      <header className={styles.header} data-testid="scene-bar">
         <button type="button" className="btn btnSecondary" onClick={handleBack} data-testid="back-village">
           {COPY.back}
         </button>
-        <div className={styles.titles}>
-          {kicker && <p className={styles.kicker}>{kicker}</p>}
-          <h1>{title}</h1>
-          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-        </div>
+        <h1 className="sr-only">{title}</h1>
       </header>
       {children}
     </main>

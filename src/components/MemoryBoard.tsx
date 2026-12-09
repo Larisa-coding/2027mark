@@ -68,10 +68,6 @@ export const MemoryBoard = ({ onSolved }: MemoryBoardProps) => {
 
   return (
     <div className={styles.wrap}>
-      <p className={styles.lead}>
-        Марк, на доске шестнадцать карточек и восемь пар: два Деда Мороза, две ёлки и остальные новогодние картинки.
-        Открой всю доску.
-      </p>
       <p className={styles.count} data-testid="pairs-found">
         Пар найдено: {matched.length} из 8
       </p>
