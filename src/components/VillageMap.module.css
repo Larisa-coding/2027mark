@@ -11,7 +11,7 @@
   position: sticky;
   top: 0;
   z-index: 8;
-  padding: 8px 132px 8px 12px;
+  padding: 8px 248px 8px 12px;
   background: rgba(12, 28, 56, 0.94);
 }
 
@@ -263,7 +263,7 @@
 
 @media (max-width: 800px) {
   .hud {
-    padding: 6px 112px 6px 8px;
+    padding: 6px 196px 6px 8px;
   }
 
   .eyebrow,

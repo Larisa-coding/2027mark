@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { SfxName } from '../types';
+import { TUNES, startTune } from '../audio/playlist';
 
 const MUTE_KEY = 'mark-new-year-muted';
 
@@ -16,6 +17,12 @@ type SoundApi = {
   muted: boolean;
   toggleMute: () => void;
   play: (name: SfxName) => void;
+  musicMuted: boolean;
+  musicOn: boolean;
+  tuneName: string;
+  nextTune: () => void;
+  prevTune: () => void;
+  toggleMusicMute: () => void;
 };
 
 const SoundContext = createContext<SoundApi | null>(null);
@@ -87,7 +94,12 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   const ctxRef = useRef<AudioContext | null>(null);
   const masterRef = useRef<GainNode | null>(null);
   const musicRef = useRef<Stoppable | null>(null);
+  const tuneIndexRef = useRef(0);
+  const musicMutedRef = useRef(false);
   const [muted, setMuted] = useState(initialMuted);
+  const [musicMuted, setMusicMuted] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
+  const [tuneIndex, setTuneIndex] = useState(0);
 
   const ensure = useCallback((): AudioContext | null => {
     try {
@@ -111,101 +123,56 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   const stopMusic = useCallback(() => {
     musicRef.current?.stop();
     musicRef.current = null;
+    setMusicOn(false);
   }, []);
 
   const startMusic = useCallback(() => {
-    if (mutedRef.current || musicRef.current) return;
+    if (mutedRef.current || musicMutedRef.current || musicRef.current || !unlockedRef.current) return;
     const ctx = ensure();
     const master = masterRef.current;
-    if (!ctx || !master) return;
-
-    let alive = true;
-    let timer = 0;
-    const nodes: OscillatorNode[] = [];
-    const extras: AudioBufferSourceNode[] = [];
-
-    const stop = () => {
-      alive = false;
-      window.clearTimeout(timer);
-      nodes.forEach((node) => {
-        try {
-          node.stop();
-        } catch {
-          /* already stopped */
-        }
-      });
-      extras.forEach((node) => {
-        try {
-          node.stop();
-        } catch {
-          /* already stopped */
-        }
-      });
-    };
-
-    musicRef.current = { stop };
-
-    const pad = ctx.createGain();
-    pad.gain.setValueAtTime(0.0001, ctx.currentTime);
-    pad.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 1.4);
-    pad.connect(master);
-
-    [146.83, 220, 293.66].forEach((freq, index) => {
-      const osc = ctx.createOscillator();
-      osc.type = index === 1 ? 'triangle' : 'sine';
-      osc.frequency.value = freq;
-      osc.connect(pad);
-      osc.start();
-      nodes.push(osc);
-    });
-
-    const seconds = 2;
-    const buffer = ctx.createBuffer(1, ctx.sampleRate * seconds, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    let last = 0;
-    for (let index = 0; index < data.length; index += 1) {
-      const white = Math.random() * 2 - 1;
-      last = last * 0.985 + white * 0.015;
-      data[index] = last * 4;
+    const tune = TUNES[tuneIndexRef.current] ?? TUNES[0];
+    if (!ctx || !master || !tune) return;
+    try {
+      musicRef.current = startTune(ctx, master, tune);
+      setMusicOn(true);
+    } catch {
+      musicRef.current = null;
+      setMusicOn(false);
     }
-    const wind = ctx.createBufferSource();
-    wind.buffer = buffer;
-    wind.loop = true;
-    const windFilter = ctx.createBiquadFilter();
-    windFilter.type = 'lowpass';
-    windFilter.frequency.value = 280;
-    const windGain = ctx.createGain();
-    windGain.gain.value = 0.05;
-    wind.connect(windFilter);
-    windFilter.connect(windGain);
-    windGain.connect(master);
-    wind.start();
-    extras.push(wind);
+  }, [ensure]);
 
-    const phrase = [293.66, 349.23, 440, 392, 349.23, 293.66, 261.63, 293.66, 440, 523.25, 587.33, 523.25, 440, 392, 349.23, 293.66];
-    let step = 0;
-    let nextAt = ctx.currentTime + 0.4;
+  const switchTune = useCallback(
+    (direction: 1 | -1) => {
+      unlockedRef.current = true;
+      const count = TUNES.length;
+      tuneIndexRef.current = (tuneIndexRef.current + direction + count) % count;
+      setTuneIndex(tuneIndexRef.current);
+      stopMusic();
+      ensure();
+      startMusic();
+    },
+    [ensure, startMusic, stopMusic],
+  );
 
-    const schedule = () => {
-      if (!alive) return;
-      try {
-        if (nextAt < ctx.currentTime - 0.2) nextAt = ctx.currentTime + 0.05;
-        const horizon = ctx.currentTime + 0.55;
-        while (nextAt < horizon) {
-          const freq = phrase[step % phrase.length] ?? 440;
-          tone(ctx, master, freq, nextAt, 0.7, 'triangle', 0.045);
-          tone(ctx, master, freq * 2, nextAt, 0.45, 'sine', 0.012);
-          step += 1;
-          nextAt += step % 8 === 0 ? 0.95 : 0.48;
-        }
-      } catch {
-        alive = false;
+  const nextTune = useCallback(() => switchTune(1), [switchTune]);
+  const prevTune = useCallback(() => switchTune(-1), [switchTune]);
+
+  const toggleMusicMute = useCallback(() => {
+    const next = !musicMutedRef.current;
+    musicMutedRef.current = next;
+    unlockedRef.current = true;
+    setMusicMuted(next);
+    try {
+      ensure();
+      if (next || mutedRef.current) {
+        stopMusic();
         return;
       }
-      timer = window.setTimeout(schedule, 180);
-    };
-    schedule();
-  }, [ensure]);
+      startMusic();
+    } catch {
+      /* audio unavailable */
+    }
+  }, [ensure, startMusic, stopMusic]);
 
   const play = useCallback(
     (name: SfxName) => {
@@ -214,7 +181,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
       const ctx = ensure();
       const master = masterRef.current;
       if (!ctx || !master || mutedRef.current) return;
-      if (!musicRef.current) startMusic();
+      if (!musicRef.current && !musicMutedRef.current) startMusic();
       const now = ctx.currentTime;
 
       if (name === 'bells') {
@@ -273,7 +240,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
         stopMusic();
         return;
       }
-      startMusic();
+      if (!musicMutedRef.current) startMusic();
     } catch {
       /* audio unavailable */
     }
@@ -283,10 +250,10 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
     const handleGesture = (event: Event) => {
       try {
         const target = event.target;
-        if (target instanceof Element && target.closest('[data-sound-toggle]')) return;
+        if (target instanceof Element && target.closest('[data-sound-toggle], [data-music-control]')) return;
         unlockedRef.current = true;
         ensure();
-        if (!mutedRef.current) startMusic();
+        if (!mutedRef.current && !musicMutedRef.current) startMusic();
       } catch {
         /* audio unavailable */
       }
@@ -307,7 +274,21 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
     [stopMusic],
   );
 
-  const api = useMemo<SoundApi>(() => ({ muted, toggleMute, play }), [muted, toggleMute, play]);
+  const tuneName = TUNES[tuneIndex]?.name ?? TUNES[0]?.name ?? '';
+  const api = useMemo<SoundApi>(
+    () => ({
+      muted,
+      toggleMute,
+      play,
+      musicMuted,
+      musicOn,
+      tuneName,
+      nextTune,
+      prevTune,
+      toggleMusicMute,
+    }),
+    [muted, toggleMute, play, musicMuted, musicOn, tuneName, nextTune, prevTune, toggleMusicMute],
+  );
 
   return <SoundContext.Provider value={api}>{children}</SoundContext.Provider>;
 };

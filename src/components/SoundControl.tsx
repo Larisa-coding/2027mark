@@ -3,23 +3,63 @@ import { useSound } from '../hooks/useSound';
 import styles from './SoundControl.module.css';
 
 export const SoundControl = () => {
-  const { muted, toggleMute } = useSound();
+  const { muted, toggleMute, musicMuted, musicOn, tuneName, nextTune, prevTune, toggleMusicMute } = useSound();
 
-  const handleToggle = () => {
-    toggleMute();
-  };
+  const handleToggle = () => toggleMute();
+  const handlePrev = () => prevTune();
+  const handleNext = () => nextTune();
+  const handleMusic = () => toggleMusicMute();
 
   return (
-    <button
-      type="button"
-      className={styles.sound}
-      onClick={handleToggle}
-      aria-pressed={!muted}
-      aria-label={muted ? COPY.soundOff : COPY.soundOn}
-      data-sound-toggle="true"
-      data-testid="mute-toggle"
-    >
-      {muted ? COPY.soundLabelOff : COPY.soundLabelOn}
-    </button>
+    <div className={styles.cluster} data-testid="audio-controls" data-playing={musicOn ? 'true' : 'false'}>
+      <div className={styles.playlist} data-testid="playlist" aria-label={`Мелодия: ${tuneName}`}>
+        <button
+          type="button"
+          className={styles.step}
+          onClick={handlePrev}
+          aria-label={COPY.musicPrev}
+          data-music-control="true"
+          data-testid="tune-prev"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          className={styles.step}
+          onClick={handleMusic}
+          aria-pressed={!musicMuted}
+          aria-label={musicMuted ? COPY.musicUnmute : `${COPY.musicMute}. ${tuneName}`}
+          data-music-control="true"
+          data-testid="tune-mute"
+        >
+          {musicMuted ? '×' : '♪'}
+        </button>
+        <button
+          type="button"
+          className={styles.step}
+          onClick={handleNext}
+          aria-label={COPY.musicNext}
+          data-music-control="true"
+          data-testid="tune-next"
+        >
+          ›
+        </button>
+        <span className="sr-only" aria-live="polite" data-testid="tune-name">
+          {tuneName}
+        </span>
+      </div>
+      <button
+        type="button"
+        className={styles.sound}
+        onClick={handleToggle}
+        aria-pressed={!muted}
+        aria-label={muted ? COPY.soundOff : COPY.soundOn}
+        data-sound-toggle="true"
+        data-testid="mute-toggle"
+      >
+        <span className={styles.soundFull}>{muted ? COPY.soundLabelOff : COPY.soundLabelOn}</span>
+        <span className={styles.soundShort}>{muted ? 'Выкл' : 'Звук'}</span>
+      </button>
+    </div>
   );
 };
