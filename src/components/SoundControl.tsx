@@ -12,54 +12,58 @@ export const SoundControl = () => {
 
   return (
     <div className={styles.cluster} data-testid="audio-controls" data-playing={musicOn ? 'true' : 'false'}>
-      <div className={styles.playlist} data-testid="playlist" aria-label={`Мелодия: ${tuneName}`}>
+      <div className={styles.row}>
+        <div className={styles.playlist} data-testid="playlist" aria-label={`Мелодия: ${tuneName}`}>
+          <button
+            type="button"
+            className={styles.step}
+            onClick={handlePrev}
+            aria-label={COPY.musicPrev}
+            data-music-control="true"
+            data-testid="tune-prev"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className={styles.step}
+            onClick={handleMusic}
+            aria-pressed={!musicMuted}
+            aria-label={musicMuted ? COPY.musicUnmute : `${COPY.musicMute}. ${tuneName}`}
+            data-music-control="true"
+            data-testid="tune-mute"
+          >
+            {musicMuted ? '×' : '♪'}
+          </button>
+          <button
+            type="button"
+            className={styles.step}
+            onClick={handleNext}
+            aria-label={COPY.musicNext}
+            data-music-control="true"
+            data-testid="tune-next"
+          >
+            ›
+          </button>
+        </div>
         <button
           type="button"
-          className={styles.step}
-          onClick={handlePrev}
-          aria-label={COPY.musicPrev}
-          data-music-control="true"
-          data-testid="tune-prev"
+          className={styles.sound}
+          onClick={handleToggle}
+          aria-pressed={!muted}
+          aria-label={muted ? COPY.soundOff : COPY.soundOn}
+          data-sound-toggle="true"
+          data-testid="mute-toggle"
         >
-          ‹
+          <span className={styles.soundFull}>{muted ? COPY.soundLabelOff : COPY.soundLabelOn}</span>
+          <span className={styles.soundShort}>{muted ? 'Выкл' : 'Звук'}</span>
         </button>
-        <button
-          type="button"
-          className={styles.step}
-          onClick={handleMusic}
-          aria-pressed={!musicMuted}
-          aria-label={musicMuted ? COPY.musicUnmute : `${COPY.musicMute}. ${tuneName}`}
-          data-music-control="true"
-          data-testid="tune-mute"
-        >
-          {musicMuted ? '×' : '♪'}
-        </button>
-        <button
-          type="button"
-          className={styles.step}
-          onClick={handleNext}
-          aria-label={COPY.musicNext}
-          data-music-control="true"
-          data-testid="tune-next"
-        >
-          ›
-        </button>
-        <span className="sr-only" aria-live="polite" data-testid="tune-name">
+      </div>
+      <div className={styles.titleWrap}>
+        <span className={styles.title} aria-live="polite" data-testid="tune-name" title={tuneName}>
           {tuneName}
         </span>
       </div>
-      <button
-        type="button"
-        className={styles.sound}
-        onClick={handleToggle}
-        aria-pressed={!muted}
-        aria-label={muted ? COPY.soundOff : COPY.soundOn}
-        data-sound-toggle="true"
-        data-testid="mute-toggle"
-      >
-        <span className={styles.soundFull}>{muted ? COPY.soundLabelOff : COPY.soundLabelOn}</span>
-        <span className={styles.soundShort}>{muted ? 'Выкл' : 'Звук'}</span>
-      </button>
     </div>
   );
 };
