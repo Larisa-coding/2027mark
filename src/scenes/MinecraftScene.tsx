@@ -27,12 +27,7 @@ export const MinecraftScene = ({ alreadyDone, onExit, onComplete }: SceneProps) 
   }, [onComplete, sound]);
 
   return (
-    <SceneFrame
-      kicker="Мир кубов"
-      title="БЛОЧНЫЙ МИР"
-      subtitle="Трава, земля, камень, дерево, стекло и снег. Собери дворец: стены, крыша, дверь, окно и башня."
-      onBack={onExit}
-    >
+    <SceneFrame title="БЛОЧНЫЙ МИР" onBack={onExit}>
       <div className={styles.stage}>
         <div className={styles.world} aria-hidden="true">
           <span className={styles.peakA} />

@@ -33,7 +33,7 @@ export const SchoolScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
   };
 
   return (
-    <SceneFrame kicker={quiz.kicker} title={quiz.title} subtitle={quiz.subtitle} onBack={onExit}>
+    <SceneFrame title={quiz.title} onBack={onExit}>
       <div className={styles.stage}>
         <div className={styles.classroom} aria-hidden="true">
           <span className={styles.window} />

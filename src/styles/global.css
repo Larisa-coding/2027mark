@@ -41,6 +41,12 @@ html {
   overflow-x: clip;
 }
 
+html.trial-lock,
+html.trial-lock body,
+html.trial-lock #root {
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
   min-height: 100vh;

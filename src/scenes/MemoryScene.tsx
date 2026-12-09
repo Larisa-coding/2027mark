@@ -27,12 +27,7 @@ export const MemoryScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
   }, [onComplete, sound]);
 
   return (
-    <SceneFrame
-      kicker="Новогодняя память"
-      title="МАРК, НАЙДИ ПАРЫ!"
-      subtitle="Шестнадцать карточек, восемь пар. Вся доска должна открыться."
-      onBack={onExit}
-    >
+    <SceneFrame title="МАРК, НАЙДИ ПАРЫ!" onBack={onExit}>
       {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
       {!reward && <MemoryBoard onSolved={handleSolved} />}
       {reward && (

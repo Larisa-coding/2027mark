@@ -28,12 +28,7 @@ export const HockeyScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
   }, [onComplete, sound]);
 
   return (
-    <SceneFrame
-      kicker="Ледовая арена"
-      title="МАРК, ПОКАЖИ, ЧТО ТЫ ЗНАЕШЬ О ХОККЕЕ!"
-      subtitle="Сначала пять сложных карточек: игроки и правила. Потом лёд, джойстик и ворота."
-      onBack={onExit}
-    >
+    <SceneFrame title="МАРК, ПОКАЖИ, ЧТО ТЫ ЗНАЕШЬ О ХОККЕЕ!" onBack={onExit}>
       {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
       {phase === 'cards' && (
         <div className={styles.stage}>

@@ -4,6 +4,7 @@ import { StartScreen } from './components/StartScreen';
 import { VillageMap } from './components/VillageMap';
 import { COPY } from './data/copy';
 import { useGameProgress } from './hooks/useGameProgress';
+import { useTrialGuard } from './hooks/useTrialGuard';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useSound } from './hooks/useSound';
 import { HockeyScene } from './scenes/HockeyScene';
@@ -11,7 +12,7 @@ import { HomeScene } from './scenes/HomeScene';
 import { MemoryScene } from './scenes/MemoryScene';
 import { MinecraftScene } from './scenes/MinecraftScene';
 import { SchoolScene } from './scenes/SchoolScene';
-import type { HouseId } from './types';
+import { HOUSE_IDS, type HouseId } from './types';
 
 type Screen = 'boot' | 'gate' | 'village' | HouseId;
 type GatePhase = 'title' | 'zooming' | 'instruction';
@@ -56,7 +57,16 @@ export const App = () => {
     setScreen(id);
   };
 
-  const handleExit = () => setScreen('village');
+  const inHouse = HOUSE_IDS.includes(screen as HouseId);
+  const unfinished =
+    HOUSE_IDS.some((id) => !progress.completed[id]) &&
+    (inHouse || HOUSE_IDS.some((id) => progress.completed[id]));
+  const { release } = useTrialGuard(inHouse, unfinished);
+
+  const handleExit = () => {
+    release();
+    setScreen('village');
+  };
 
   const handleComplete = (id: HouseId) => {
     progress.markCompleted(id);

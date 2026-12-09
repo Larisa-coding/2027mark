@@ -139,7 +139,7 @@
 .dock {
   position: relative;
   z-index: 2;
-  margin: 118px 8px 12px;
+  margin: 8px;
   border-radius: 18px;
   background: rgba(7, 18, 40, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.16);
