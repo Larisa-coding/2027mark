@@ -1,10 +1,10 @@
-export const HOUSE_IDS = ['minecraft', 'hockey', 'school', 'secret'] as const;
+export const HOUSE_IDS = ['minecraft', 'hockey', 'school', 'memory', 'secret'] as const;
 
 export type HouseId = (typeof HOUSE_IDS)[number];
 
-export type QuizId = Exclude<HouseId, 'secret'>;
+export type QuizId = 'school';
 
-export const REWARD_IDS = ['diamond', 'puck', 'book', 'gift'] as const;
+export const REWARD_IDS = ['diamond', 'puck', 'book', 'snowflake', 'gift'] as const;
 
 export type RewardId = (typeof REWARD_IDS)[number];
 

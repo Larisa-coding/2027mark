@@ -11,7 +11,7 @@ export const HOUSES: HouseMeta[] = [
   {
     id: 'minecraft',
     title: 'Блочный мир',
-    hint: 'Собери зимний дворец из блоков',
+    hint: 'Трава, камень, снег — и дворец',
     lockedHint: '',
   },
   {
@@ -27,9 +27,15 @@ export const HOUSES: HouseMeta[] = [
     lockedHint: '',
   },
   {
+    id: 'memory',
+    title: 'Дом памяти',
+    hint: 'Шестнадцать карточек, восемь пар',
+    lockedHint: '',
+  },
+  {
     id: 'secret',
     title: 'Секретный дом',
     hint: 'Здесь легко пропустить самое важное',
-    lockedHint: 'Сначала три награды',
+    lockedHint: 'Сначала четыре награды',
   },
 ];

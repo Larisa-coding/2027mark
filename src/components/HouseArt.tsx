@@ -116,6 +116,20 @@ export const SchoolArt = () => {
   );
 };
 
+export const MemoryHouseArt = () => (
+  <svg viewBox="70 40 200 180" aria-hidden="true">
+    {build(4, 3, 4, 156, 150, 16, (col, row, level) => {
+      if (level === 3) return snow;
+      if (row === 0 && col === 1 && level < 2) return door;
+      if (row === 0 && level === 1 && (col === 0 || col === 2)) return glow;
+      return plaster;
+    })}
+    <rect x="168" y="78" width="22" height="28" rx="3" fill="#16325a" />
+    <rect x="194" y="78" width="22" height="28" rx="3" fill="#f4fbff" />
+    <path d="M205 88l3 6 6 1-5 3 2 6-6-4-6 4 2-6-5-3 6-1z" fill="#e6c15a" />
+  </svg>
+);
+
 export const SecretHouseArt = () => {
   const s = 16;
   const ox = 156;

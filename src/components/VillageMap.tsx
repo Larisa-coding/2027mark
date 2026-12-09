@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { COPY, progressLabel } from '../data/copy';
 import { HOUSES } from '../data/houses';
-import type { HouseId } from '../types';
+import { HOUSE_IDS, type HouseId } from '../types';
 import { cls } from '../utils/cls';
 import { GiftsArt, LampArt, SledArt, SnowmanArt, TreeArt } from './HouseArt';
 import { ProgressPanel } from './ProgressPanel';
@@ -63,19 +63,23 @@ export const VillageMap = ({
   return (
     <section className={cls(styles.wrap, layout === 'poster' && styles.poster)} aria-label={COPY.mission}>
       {layout === 'explore' && (
-        <header className={styles.hud}>
+        <header className={styles.hud} data-testid="village-hud">
           <div className={styles.hudRow}>
-            <div>
+            <div className={styles.titles}>
               <p className={styles.eyebrow}>{COPY.pageTitle}</p>
               <h1>{COPY.mission}</h1>
             </div>
-            <button type="button" className="btn btnSecondary" onClick={handleOpenPanel} data-testid="achievements-button">
-              {COPY.achievements}
+            <p className={styles.progress} data-testid="progress-count" aria-label={progressLabel(completedCount)}>
+              <span className={styles.progressFull}>{progressLabel(completedCount)}</span>
+              <span className={styles.progressShort}>
+                {completedCount}/{HOUSE_IDS.length}
+              </span>
+            </p>
+            <button type="button" className="btn btnSecondary" onClick={handleOpenPanel} data-testid="achievements-button" aria-label={COPY.achievements}>
+              <span className={styles.achieveFull}>{COPY.achievements}</span>
+              <span className={styles.achieveShort}>Награды</span>
             </button>
           </div>
-          <p className={styles.progress} data-testid="progress-count">
-            {progressLabel(completedCount)}
-          </p>
           <p className={styles.subtitle}>{COPY.villageSubtitle}</p>
         </header>
       )}

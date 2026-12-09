@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react';
 import { COPY } from '../data/copy';
 import { PLAYER_CARDS } from '../data/players';
-import { PlayerPortrait } from '../components/PlayerPortraits';
 import { QuizEngine } from '../components/QuizEngine';
 import { RewardModal } from '../components/RewardModal';
 import { SceneFrame } from '../components/SceneFrame';
@@ -32,7 +31,7 @@ export const HockeyScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
     <SceneFrame
       kicker="Ледовая арена"
       title="МАРК, ПОКАЖИ, ЧТО ТЫ ЗНАЕШЬ О ХОККЕЕ!"
-      subtitle="Сначала пять карточек настоящих игроков. Потом лёд, помехи и ворота."
+      subtitle="Сначала пять сложных карточек: игроки и правила. Потом лёд, джойстик и ворота."
       onBack={onExit}
     >
       {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
@@ -54,10 +53,22 @@ export const HockeyScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
                 if (!card) return null;
                 return (
                   <article className={styles.card} data-testid={`player-card-${card.id}`}>
-                    <PlayerPortrait id={card.id} number={card.ask === 'number' ? null : card.number} />
-                    {card.ask !== 'name' && <p className={styles.playerName}>{card.name}</p>}
-                    {card.ask !== 'team' && <p>{card.team}</p>}
-                    {card.ask !== 'number' && <p>Номер {card.number}</p>}
+                    {card.photo ? (
+                      <img src={card.photo} alt={card.name ?? 'Хоккеист'} />
+                    ) : (
+                      <svg viewBox="0 0 160 90" aria-hidden="true">
+                        <rect width="160" height="90" fill="#e7f6ff" />
+                        <rect y="40" width="160" height="8" fill="#c44545" />
+                        <rect x="48" width="6" height="90" fill="#2f6fbf" />
+                        <rect x="106" width="6" height="90" fill="#2f6fbf" />
+                      </svg>
+                    )}
+                    {card.name && <p className={styles.playerName}>{card.name}</p>}
+                    {card.credit && card.creditHref && (
+                      <a className={styles.credit} href={card.creditHref} target="_blank" rel="noreferrer">
+                        {card.credit}
+                      </a>
+                    )}
                   </article>
                 );
               }}
@@ -70,7 +81,7 @@ export const HockeyScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
         <RewardModal
           rewardId="puck"
           title="ГОЛ! МАРК — ЧЕМПИОН ЛЕДОВОЙ АРЕНЫ!"
-          text="Ты узнал игроков, обошёл помехи и забил. Золотая шайба твоя."
+          text="Ты разобрал сложные карточки, обвёл помехи джойстиком и забил в светящиеся ворота. Золотая шайба твоя."
           actionLabel="ВОЗВРАЩАЕМСЯ В ДЕРЕВНЮ"
           onAction={onExit}
         />

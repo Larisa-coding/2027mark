@@ -7,6 +7,7 @@ const defaultState = (): ProgressState => ({
     minecraft: false,
     hockey: false,
     school: false,
+    memory: false,
     secret: false,
   },
 });
@@ -29,7 +30,8 @@ export const useGameProgress = () => {
   }, []);
 
   const completedCount = HOUSE_IDS.filter((id) => state.completed[id]).length;
-  const secretUnlocked = state.completed.minecraft && state.completed.hockey && state.completed.school;
+  const secretUnlocked =
+    state.completed.minecraft && state.completed.hockey && state.completed.school && state.completed.memory;
 
   return {
     ready: true,

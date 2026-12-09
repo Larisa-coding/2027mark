@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import type { HouseId } from '../types';
 import { cls } from '../utils/cls';
-import { ArenaArt, BlockHouseArt, SchoolArt, SecretHouseArt } from './HouseArt';
+import { ArenaArt, BlockHouseArt, MemoryHouseArt, SchoolArt, SecretHouseArt } from './HouseArt';
 import styles from './VillageHouse.module.css';
 
 const ART: Record<HouseId, ReactNode> = {
   minecraft: <BlockHouseArt />,
   hockey: <ArenaArt />,
   school: <SchoolArt />,
+  memory: <MemoryHouseArt />,
   secret: <SecretHouseArt />,
 };
 

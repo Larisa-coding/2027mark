@@ -1,22 +1,27 @@
 import type { Question } from '../types';
 
 /**
- * 2026-27 season facts, checked 9 Dec 2026. Not invented.
- * Connor McDavid, Edmonton Oilers, 97 — records.nhl.com/edm roster and Hockey-Reference 2026-27 Oilers roster.
- * Sidney Crosby, Pittsburgh Penguins, 87 — nhl.com/penguins/roster.
- * Auston Matthews, Toronto Maple Leafs, 34 — nhl.com/mapleleafs/roster.
- * Nathan MacKinnon, Colorado Avalanche, 29 — nhl.com/avalanche/roster.
- * Cale Makar, Colorado Avalanche, 8 — nhl.com/avalanche/roster.
+ * Facts checked 9 Dec 2026. Not invented.
+ * McDavid: 1st overall, 2015 NHL entry draft, Edmonton — en.wikipedia.org/wiki/2015_NHL_entry_draft.
+ * Crosby: Stanley Cup captain 2009, 2016, 2017 — records.nhl.com/awards/stanley-cup/winners.
+ * Offside: both skates completely over the blue line — NHL rule 83.1, nhl.com.
+ * Icing: puck sent from a team's own half beyond the opposing goal line — NHL rule 81.1, 2026-27 rulebook.
+ * Makar: Norris Trophy (best defenseman) 2021-22 and 2024-25 — records.nhl.com Norris winners. 2025-26 winner is Zach Werenski.
+ * Photos, stored locally, not hotlinked:
+ * Connor McDavid (9525014410).jpg — m_kania, CC BY 2.0, Wikimedia Commons.
+ * Crosby, Sidney.jpg — Elliot, CC BY 2.0, Wikimedia Commons.
+ * Cale Makar playing with the Avalanche in 2020 (Quintin Soloviev) (cropped).jpg — Quintin Soloviev, CC BY-SA 4.0, Wikimedia Commons.
  */
 
-export type PlayerAsk = 'name' | 'team' | 'number';
+export type CardKind = 'player' | 'rule';
 
 export type PlayerCard = {
   id: string;
-  name: string;
-  team: string;
-  number: number;
-  ask: PlayerAsk;
+  kind: CardKind;
+  name?: string;
+  photo?: string;
+  credit?: string;
+  creditHref?: string;
   question: Question;
 };
 
@@ -41,77 +46,85 @@ const cardQuestion = (
 export const PLAYER_CARDS: PlayerCard[] = [
   {
     id: 'mcdavid',
+    kind: 'player',
     name: 'Коннор Макдэвид',
-    team: 'Эдмонтон Ойлерс',
-    number: 97,
-    ask: 'number',
+    photo: '/players/mcdavid.jpg',
+    credit: 'Фото: m_kania, CC BY 2.0, Wikimedia Commons',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:Connor_McDavid_(9525014410).jpg',
     question: cardQuestion(
-      'mcdavid-number',
-      'Какой номер на свитере у Коннора Макдэвида?',
-      ['29', '97', '87', '34'],
-      'b',
-      'Это не номер Кросби и не номер Мэттьюса. И не 29.',
-      'Коннор Макдэвид играет за «Эдмонтон Ойлерс» под номером 97.',
+      'mcdavid-draft',
+      'В каком году «Эдмонтон Ойлерс» выбрали Коннора Макдэвида под общим первым номером драфта НХЛ?',
+      ['2012', '2014', '2015', '2017'],
+      'c',
+      'Юниорский драфт был раньше. Год, когда он уже был капитаном, — позже.',
+      '«Эдмонтон Ойлерс» взяли Коннора Макдэвида первым номером драфта НХЛ в 2015 году.',
+    ),
+  },
+  {
+    id: 'offside',
+    kind: 'rule',
+    question: cardQuestion(
+      'rule-offside',
+      'Когда хоккеист в НХЛ считается в положении «вне игры» у синей линии?',
+      [
+        'Одна нога касается синей линии',
+        'Шайба ударилась о борт',
+        'Оба конька целиком за передним краем синей линии раньше шайбы',
+        'Вратарь выехал из площади ворот',
+      ],
+      'c',
+      'Касание самой синей линии ещё не вне игры. Смотри, где оба конька относительно шайбы.',
+      'Вне игры — когда оба конька полностью за передним краем синей линии раньше шайбы. Касание линии оставляет игрока в игре.',
     ),
   },
   {
     id: 'crosby',
+    kind: 'player',
     name: 'Сидни Кросби',
-    team: 'Питтсбург Пингвинз',
-    number: 87,
-    ask: 'team',
+    photo: '/players/crosby.jpg',
+    credit: 'Фото: Elliot, CC BY 2.0, Wikimedia Commons',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:Crosby,_Sidney.jpg',
     question: cardQuestion(
-      'crosby-team',
-      'В какой команде играет Сидни Кросби?',
-      ['Торонто Мейпл Лифс', 'Эдмонтон Ойлерс', 'Питтсбург Пингвинз', 'Колорадо Эвеланш'],
+      'crosby-cups',
+      'Сколько Кубков Стэнли Сидни Кросби выиграл капитаном «Питтсбурга»?',
+      ['1', '2', '3', '5'],
       'c',
-      'Торонто и Эдмонтон — чужие раздевалки. Он играет в Пенсильвании.',
-      'Сидни Кросби — «Питтсбург Пингвинз», номер 87.',
+      'Он поднимал кубок капитаном не один раз. Пять — это уже другая история.',
+      'Капитаном «Питтсбурга» Кросби выиграл Кубок Стэнли трижды: в 2009, 2016 и 2017 годах.',
     ),
   },
   {
-    id: 'matthews',
-    name: 'Остон Мэттьюс',
-    team: 'Торонто Мейпл Лифс',
-    number: 34,
-    ask: 'name',
+    id: 'icing',
+    kind: 'rule',
     question: cardQuestion(
-      'matthews-name',
-      'Кто в «Торонто Мейпл Лифс» носит номер 34?',
-      ['Коннор Макдэвид', 'Остон Мэттьюс', 'Сидни Кросби', 'Кейл Макар'],
-      'b',
-      'Капитан Эдмонтона и капитан Питтсбурга — это другие люди.',
-      'Номер 34 в «Торонто Мейпл Лифс» — Остон Мэттьюс.',
-    ),
-  },
-  {
-    id: 'mackinnon',
-    name: 'Нейтан Маккиннон',
-    team: 'Колорадо Эвеланш',
-    number: 29,
-    ask: 'number',
-    question: cardQuestion(
-      'mackinnon-number',
-      'Какой номер на свитере у Нейтана Маккиннона?',
-      ['8', '97', '29', '88'],
-      'c',
-      '8 — номер его партнёра по «Колорадо», не его собственный.',
-      'Нейтан Маккиннон, «Колорадо Эвеланш», номер 29.',
+      'rule-icing',
+      'Что в правилах НХЛ называют пробросом?',
+      [
+        'Шайбу с своей половины посылают за линию ворот соперника',
+        'Игрок забивает в пустые ворота',
+        'Звено меняется на ходу, не дожидаясь свистка',
+        'Шайба попадает в штангу и остаётся в игре',
+      ],
+      'a',
+      'Это не взятие ворот и не замена. Следи, откуда шайбу отправили.',
+      'Проброс — когда шайбу с своей половины посылают за линию ворот соперника.',
     ),
   },
   {
     id: 'makar',
+    kind: 'player',
     name: 'Кейл Макар',
-    team: 'Колорадо Эвеланш',
-    number: 8,
-    ask: 'team',
+    photo: '/players/makar.jpg',
+    credit: 'Фото: Quintin Soloviev, CC BY-SA 4.0, Wikimedia Commons',
+    creditHref:
+      'https://commons.wikimedia.org/wiki/File:Cale_Makar_playing_with_the_Avalanche_in_2020_(Quintin_Soloviev)_(cropped).jpg',
     question: cardQuestion(
-      'makar-team',
-      'В какой команде играет Кейл Макар?',
-      ['Эдмонтон Ойлерс', 'Питтсбург Пингвинз', 'Торонто Мейпл Лифс', 'Колорадо Эвеланш'],
-      'd',
-      'Он защитник, и его команда играет в Денвере.',
-      'Кейл Макар — «Колорадо Эвеланш», номер 8.',
+      'makar-norris',
+      'Какой трофей НХЛ дают лучшему защитнику сезона? Кейл Макар получал его в 2022 и 2025 годах.',
+      ['Харт', 'Арт Росс', 'Норрис', 'Конн Смайт'],
+      'c',
+      'Харт — самому ценному, Арт Росс — лучшему бомбардиру. Речь о защитнике.',
+      'Это трофей Норриса, лучшему защитнику. Кейл Макар выигрывал его в сезонах 2021/22 и 2024/25.',
     ),
   },
 ];

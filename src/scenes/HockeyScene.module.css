@@ -186,11 +186,22 @@
   text-align: center;
 }
 
-.card svg {
-  width: 132px;
-  height: auto;
+.card svg,
+.card img {
+  width: 140px;
+  height: 168px;
   display: block;
   margin: 0 auto;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 12px;
+}
+
+.credit {
+  display: block;
+  margin-top: 4px;
+  color: #d5e4f8;
+  font-size: 0.72rem;
 }
 
 .playerName {
