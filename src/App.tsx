@@ -8,6 +8,7 @@ import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useSound } from './hooks/useSound';
 import { HockeyScene } from './scenes/HockeyScene';
 import { HomeScene } from './scenes/HomeScene';
+import { MemoryScene } from './scenes/MemoryScene';
 import { MinecraftScene } from './scenes/MinecraftScene';
 import { SchoolScene } from './scenes/SchoolScene';
 import type { HouseId } from './types';
@@ -108,6 +109,13 @@ export const App = () => {
           alreadyDone={progress.completed.school}
           onExit={handleExit}
           onComplete={() => handleComplete('school')}
+        />
+      )}
+      {screen === 'memory' && (
+        <MemoryScene
+          alreadyDone={progress.completed.memory}
+          onExit={handleExit}
+          onComplete={() => handleComplete('memory')}
         />
       )}
       {screen === 'secret' && progress.secretUnlocked && (

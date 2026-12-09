@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { COPY } from '../data/copy';
 import { useSound } from '../hooks/useSound';
-import { PalaceBuilder } from '../components/PalaceBuilder';
+import { VoxelPlot } from '../components/VoxelPlot';
 import { RewardModal } from '../components/RewardModal';
 import { SceneFrame } from '../components/SceneFrame';
 import styles from './MinecraftScene.module.css';
@@ -30,7 +30,7 @@ export const MinecraftScene = ({ alreadyDone, onExit, onComplete }: SceneProps) 
     <SceneFrame
       kicker="Мир кубов"
       title="БЛОЧНЫЙ МИР"
-      subtitle="Добро пожаловать в мир кубов! Собери зимний дворец: стены, крыша, дверь, окно и башня."
+      subtitle="Трава, земля, камень, дерево, стекло и снег. Собери дворец: стены, крыша, дверь, окно и башня."
       onBack={onExit}
     >
       <div className={styles.stage}>
@@ -47,14 +47,14 @@ export const MinecraftScene = ({ alreadyDone, onExit, onComplete }: SceneProps) 
         </p>
         <div className={styles.dock}>
           {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
-          {!reward && <PalaceBuilder onReady={handleReady} />}
+          {!reward && <VoxelPlot onReady={handleReady} />}
         </div>
       </div>
       {reward && (
         <RewardModal
           rewardId="diamond"
           title="ЗИМНИЙ ДВОРЕЦ СТОИТ!"
-          text="Стены, крыша, дверь, окно и башня на месте. Алмазный кристалл твой, мастер блочного мира."
+          text="Каменные стены, снежная крыша, деревянная дверь, стеклянное окно и башня на месте. Алмазный кристалл твой, мастер блочного мира."
           actionLabel="ВЕРНУТЬСЯ В ДЕРЕВНЮ"
           onAction={onExit}
         />

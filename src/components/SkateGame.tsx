@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import styles from './SkateGame.module.css';
 
 type SkateGameProps = {
@@ -31,6 +31,9 @@ const pushOut = (player: Body, block: Body) => {
 export const SkateGame = ({ onGoal }: SkateGameProps) => {
   const rinkRef = useRef<HTMLDivElement>(null);
   const skaterRef = useRef<HTMLDivElement>(null);
+  const puckRef = useRef<HTMLDivElement>(null);
+  const stickRef = useRef<HTMLDivElement>(null);
+  const knobRef = useRef<HTMLDivElement>(null);
   const npcRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const scored = useRef(false);
   const held = useRef({ x: 0, y: 0 });
@@ -49,6 +52,13 @@ export const SkateGame = ({ onGoal }: SkateGameProps) => {
       if (skaterRef.current) {
         skaterRef.current.style.left = `${pos.x}%`;
         skaterRef.current.style.top = `${pos.y}%`;
+      }
+      if (puckRef.current) {
+        const speed = Math.hypot(pos.vx, pos.vy);
+        const ox = speed > 1 ? (pos.vx / speed) * 5 : 4;
+        const oy = speed > 1 ? (pos.vy / speed) * 5 : 0;
+        puckRef.current.style.left = `${pos.x + ox}%`;
+        puckRef.current.style.top = `${pos.y + oy}%`;
       }
       npcs.forEach((npc, index) => {
         const node = npcRefs.current[index];
@@ -117,8 +127,38 @@ export const SkateGame = ({ onGoal }: SkateGameProps) => {
     };
   }, [onGoal]);
 
-  const hold = (x: number, y: number) => {
-    held.current = { x, y };
+  const resetStick = () => {
+    held.current = { x: 0, y: 0 };
+    if (knobRef.current) knobRef.current.style.transform = 'translate(0px, 0px)';
+  };
+
+  const moveStick = (clientX: number, clientY: number) => {
+    const base = stickRef.current;
+    const knob = knobRef.current;
+    if (!base || !knob) return;
+    const rect = base.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let dx = clientX - cx;
+    let dy = clientY - cy;
+    const max = rect.width * 0.34;
+    const len = Math.hypot(dx, dy) || 1;
+    if (len > max) {
+      dx = (dx / len) * max;
+      dy = (dy / len) * max;
+    }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    held.current = { x: dx / max, y: dy / max };
+  };
+
+  const handleStickDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    moveStick(event.clientX, event.clientY);
+  };
+
+  const handleStickMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    moveStick(event.clientX, event.clientY);
   };
 
   return (
@@ -135,21 +175,26 @@ export const SkateGame = ({ onGoal }: SkateGameProps) => {
       ))}
       <span className={styles.npc} ref={(node) => { npcRefs.current[0] = node; }} aria-hidden="true" />
       <span className={styles.npc} ref={(node) => { npcRefs.current[1] = node; }} aria-hidden="true" />
-      <div className={styles.net} style={{ left: `${NET.x}%`, top: `${NET.y}%`, width: `${NET.w}%`, height: `${NET.h}%` }} data-testid="goal-net" />
+      <div className={styles.crease} data-testid="goal-crease" />
+      <p className={styles.hint} data-testid="goal-hint">
+        Бей в светящиеся ворота справа
+      </p>
+      <div className={styles.net} style={{ left: `${NET.x}%`, top: `${NET.y}%`, width: `${NET.w}%`, height: `${NET.h}%` }} data-testid="goal-net">
+        <span className={styles.mesh} />
+      </div>
+      <div className={styles.puck} ref={puckRef} data-testid="puck" aria-hidden="true" />
       <div className={styles.skater} ref={skaterRef} data-testid="skater" aria-label="Марк на коньках" />
-      <div className={styles.pad} aria-label="Управление конькобежцем">
-        <button type="button" aria-label="Вверх" data-testid="skate-up" onPointerDown={() => hold(0, -1)} onPointerUp={() => hold(0, 0)} onPointerLeave={() => hold(0, 0)}>
-          ↑
-        </button>
-        <button type="button" aria-label="Влево" data-testid="skate-left" onPointerDown={() => hold(-1, 0)} onPointerUp={() => hold(0, 0)} onPointerLeave={() => hold(0, 0)}>
-          ←
-        </button>
-        <button type="button" aria-label="Вниз" data-testid="skate-down" onPointerDown={() => hold(0, 1)} onPointerUp={() => hold(0, 0)} onPointerLeave={() => hold(0, 0)}>
-          ↓
-        </button>
-        <button type="button" aria-label="Вправо" data-testid="skate-right" onPointerDown={() => hold(1, 0)} onPointerUp={() => hold(0, 0)} onPointerLeave={() => hold(0, 0)}>
-          →
-        </button>
+      <div
+        ref={stickRef}
+        className={styles.stick}
+        data-testid="skate-joystick"
+        aria-label="Джойстик: веди Марка по льду"
+        onPointerDown={handleStickDown}
+        onPointerMove={handleStickMove}
+        onPointerUp={resetStick}
+        onPointerCancel={resetStick}
+      >
+        <span ref={knobRef} className={styles.knob} />
       </div>
     </div>
   );

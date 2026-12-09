@@ -1,6 +1,6 @@
 import { COPY } from '../data/copy';
 import { REWARDS } from '../data/rewards';
-import type { HouseId } from '../types';
+import { HOUSE_IDS, type HouseId } from '../types';
 import { cls } from '../utils/cls';
 import { Dialog } from './Dialog';
 import { RewardArt } from './RewardArt';
@@ -19,7 +19,7 @@ export const ProgressPanel = ({ completed, completedCount, onClose }: ProgressPa
     <Dialog label={COPY.achievements} onClose={handleClose} testId="achievements-dialog">
       <h2>{COPY.achievements}</h2>
       <p className={styles.count}>
-        {COPY.collectedLabel}: {completedCount} из 4
+        {COPY.collectedLabel}: {completedCount} из {HOUSE_IDS.length}
       </p>
       <ul className={styles.list}>
         {REWARDS.map((reward) => {

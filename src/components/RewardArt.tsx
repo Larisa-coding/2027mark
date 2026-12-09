@@ -27,6 +27,16 @@ export const RewardArt = ({ id }: RewardArtProps) => {
     );
   }
 
+  if (id === 'snowflake') {
+    return (
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <polygon points="40,6 46,34 74,40 46,46 40,74 34,46 6,40 34,34" fill="#e7fbff" />
+        <polygon points="40,16 58,40 40,28 22,40" fill="#9ee7ff" />
+        <circle cx="40" cy="40" r="8" fill="#7ee7ff" />
+      </svg>
+    );
+  }
+
   if (id === 'book') {
     return (
       <svg viewBox="0 0 80 80" aria-hidden="true">

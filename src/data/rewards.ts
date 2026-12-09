@@ -20,6 +20,12 @@ export const REWARDS: RewardConfig[] = [
     name: 'Волшебная книга',
   },
   {
+    id: 'snowflake',
+    houseId: 'memory',
+    shortName: 'Снежинка',
+    name: 'Снежный кристалл',
+  },
+  {
     id: 'gift',
     houseId: 'secret',
     shortName: 'Подарок',

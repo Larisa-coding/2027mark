@@ -1,6 +1,6 @@
 .stage {
   position: relative;
-  min-height: 680px;
+  min-height: 0;
   overflow: hidden;
   border-radius: 18px;
   background: linear-gradient(180deg, #071428 0%, #16325f 42%, #3d7ea6 68%, #c5d7c2 100%);
@@ -204,7 +204,7 @@
 .dock {
   position: relative;
   z-index: 2;
-  margin: 72px 8px 12px;
+  margin: 8px;
   border-radius: 18px;
   background: rgba(7, 18, 40, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -224,8 +224,8 @@
 }
 
 @media (min-width: 800px) {
-  .stage { min-height: 760px; }
-  .dock { margin-top: 210px; }
+  .stage { min-height: 0; }
+  .dock { margin-top: 8px; }
   .peakB { height: 240px; }
   .cliffLeft,
   .cliffRight {
