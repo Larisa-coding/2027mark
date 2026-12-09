@@ -25,7 +25,7 @@ export const App = () => {
   const [phase, setPhase] = useState<GatePhase>('title');
 
   useEffect(() => {
-    document.title = COPY.pageTitle;
+    document.title = COPY.shareTitle;
   }, []);
 
   useEffect(() => {

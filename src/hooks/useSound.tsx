@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { SfxName } from '../types';
-import { TRACKS } from '../audio/playlist';
+import { TRACKS, openingTrackIndex } from '../audio/playlist';
 
 const MUTE_KEY = 'mark-new-year-muted';
 
@@ -90,17 +90,16 @@ const noise = (
 export const SoundProvider = ({ children }: { children: ReactNode }) => {
   const initialMuted = readMuted();
   const mutedRef = useRef(initialMuted);
-  const unlockedRef = useRef(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const masterRef = useRef<GainNode | null>(null);
   const musicRef = useRef<Stoppable | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const tuneIndexRef = useRef(0);
+  const tuneIndexRef = useRef(openingTrackIndex);
   const musicMutedRef = useRef(false);
   const [muted, setMuted] = useState(initialMuted);
   const [musicMuted, setMusicMuted] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
-  const [tuneIndex, setTuneIndex] = useState(0);
+  const [tuneIndex, setTuneIndex] = useState(openingTrackIndex);
 
   const ensure = useCallback((): AudioContext | null => {
     try {
@@ -128,17 +127,20 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const startMusic = useCallback(() => {
-    if (mutedRef.current || musicMutedRef.current || musicRef.current || !unlockedRef.current) return;
+    if (mutedRef.current || musicMutedRef.current) return;
+    const audio = audioRef.current;
+    if (musicRef.current && audio && !audio.paused) return;
     const track = TRACKS[tuneIndexRef.current] ?? TRACKS[0];
     if (!track) return;
-    const audio = audioRef.current ?? new Audio();
-    audioRef.current = audio;
-    audio.loop = true;
-    audio.volume = 0.55;
-    if (!audio.src.endsWith(track.src)) audio.src = track.src;
-    const handle: Stoppable = { stop: () => audio.pause() };
+    const player = audio ?? new Audio();
+    audioRef.current = player;
+    player.loop = true;
+    player.volume = 0.55;
+    player.preload = 'auto';
+    if (!player.src.endsWith(track.src)) player.src = track.src;
+    const handle: Stoppable = { stop: () => player.pause() };
     musicRef.current = handle;
-    void audio.play().then(() => {
+    void player.play().then(() => {
       if (musicRef.current !== handle) return;
       setMusicOn(true);
     }).catch(() => {
@@ -150,7 +152,6 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
 
   const switchTune = useCallback(
     (direction: 1 | -1) => {
-      unlockedRef.current = true;
       const count = TRACKS.length;
       tuneIndexRef.current = (tuneIndexRef.current + direction + count) % count;
       setTuneIndex(tuneIndexRef.current);
@@ -167,7 +168,6 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   const toggleMusicMute = useCallback(() => {
     const next = !musicMutedRef.current;
     musicMutedRef.current = next;
-    unlockedRef.current = true;
     setMusicMuted(next);
     try {
       ensure();
@@ -184,7 +184,6 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   const play = useCallback(
     (name: SfxName) => {
       try {
-      unlockedRef.current = true;
       const ctx = ensure();
       const master = masterRef.current;
       if (!ctx || !master || mutedRef.current) return;
@@ -232,7 +231,6 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   const toggleMute = useCallback(() => {
     const next = !mutedRef.current;
     mutedRef.current = next;
-    unlockedRef.current = true;
     setMuted(next);
     try {
       localStorage.setItem(MUTE_KEY, next ? '1' : '0');
@@ -258,7 +256,6 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
       try {
         const target = event.target;
         if (target instanceof Element && target.closest('[data-sound-toggle], [data-music-control]')) return;
-        unlockedRef.current = true;
         ensure();
         if (!mutedRef.current && !musicMutedRef.current) startMusic();
       } catch {
@@ -272,6 +269,10 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
       window.removeEventListener('keydown', handleGesture);
     };
   }, [ensure, startMusic]);
+
+  useEffect(() => {
+    startMusic();
+  }, [startMusic]);
 
   useEffect(
     () => () => {
