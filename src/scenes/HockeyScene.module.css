@@ -143,13 +143,74 @@
   animation: puck-shot 0.7s ease-in forwards;
 }
 
+.crowd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 150px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 30%),
+    linear-gradient(180deg, #d7f4ff, #8ecae6);
+  border-bottom: 8px solid #c44545;
+}
+
+.skaterA,
+.skaterB,
+.skaterC {
+  position: absolute;
+  bottom: 16px;
+  width: 18px;
+  height: 26px;
+  border-radius: 8px 8px 4px 4px;
+  background: #1d4e89;
+  animation: skate-by 7s linear infinite;
+}
+
+.skaterB {
+  bottom: 48px;
+  background: #c44545;
+  animation-duration: 5.5s;
+  animation-direction: reverse;
+}
+
+.skaterC {
+  bottom: 78px;
+  background: #1e6b45;
+  animation-duration: 8.5s;
+}
+
+.card {
+  padding-top: 8px;
+  text-align: center;
+}
+
+.card svg {
+  width: 132px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.playerName {
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
 .dock {
   position: relative;
   z-index: 2;
-  margin: 200px 8px 12px;
+  margin: 120px 8px 12px;
   border-radius: 18px;
-  background: rgba(7, 18, 40, 0.62);
+  background: rgba(7, 18, 40, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+@keyframes skate-by {
+  from { left: -10%; }
+  to { left: 108%; }
 }
 
 .replay {
@@ -169,5 +230,5 @@
 
 @media (min-width: 800px) {
   .rink { height: 300px; left: 48px; right: 48px; }
-  .dock { margin-top: 250px; }
+  .dock { margin-top: 140px; }
 }

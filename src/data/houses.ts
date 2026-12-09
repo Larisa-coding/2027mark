@@ -11,19 +11,19 @@ export const HOUSES: HouseMeta[] = [
   {
     id: 'minecraft',
     title: 'Блочный мир',
-    hint: 'Мир кубов и честный крафт',
+    hint: 'Собери зимний дворец из блоков',
     lockedHint: '',
   },
   {
     id: 'hockey',
     title: 'Ледовая арена',
-    hint: 'Шайба, лёд и точный глаз',
+    hint: 'Карточки игроков, лёд и гол',
     lockedHint: '',
   },
   {
     id: 'school',
     title: 'Школа секретных знаний',
-    hint: 'Пять предметов без шпаргалок',
+    hint: 'Десять заданий без шпаргалок',
     lockedHint: '',
   },
   {

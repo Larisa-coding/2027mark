@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { COPY, questionLabel } from '../data/copy';
 import type { Question } from '../types';
 import { cls } from '../utils/cls';
@@ -11,9 +11,11 @@ type QuizEngineProps = {
   questions: Question[];
   onCorrect: (index: number) => void;
   onFinished: () => void;
+  renderIntro?: (index: number) => ReactNode;
+  finishLabel?: string;
 };
 
-export const QuizEngine = ({ questions, onCorrect, onFinished }: QuizEngineProps) => {
+export const QuizEngine = ({ questions, onCorrect, onFinished, renderIntro, finishLabel }: QuizEngineProps) => {
   const sound = useSound();
   const [index, setIndex] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
@@ -66,6 +68,7 @@ export const QuizEngine = ({ questions, onCorrect, onFinished }: QuizEngineProps
           />
         ))}
       </div>
+      {renderIntro?.(index)}
       <h2 id="quiz-question" className={styles.prompt}>
         {current.prompt}
       </h2>
@@ -94,7 +97,7 @@ export const QuizEngine = ({ questions, onCorrect, onFinished }: QuizEngineProps
       </div>
       {solved && (
         <button type="button" className="btn" onClick={handleNext} data-testid="next-step">
-          {last ? COPY.claim : COPY.next}
+          {last ? (finishLabel ?? COPY.claim) : COPY.next}
         </button>
       )}
     </section>
