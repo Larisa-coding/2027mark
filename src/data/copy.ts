@@ -48,6 +48,10 @@ export const COPY = {
   soundOff: 'Включить звук',
   soundLabelOn: 'Звук: вкл',
   soundLabelOff: 'Звук: выкл',
+  musicPrev: 'Предыдущая мелодия',
+  musicNext: 'Следующая мелодия',
+  musicMute: 'Выключить музыку',
+  musicUnmute: 'Включить музыку',
   collectedLabel: 'Собрано',
   rewardCaption: {
     diamond: 'Алмазный кристалл',
