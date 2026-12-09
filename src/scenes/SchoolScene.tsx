@@ -21,7 +21,9 @@ export const SchoolScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
   const [lit, setLit] = useState(0);
   const [reward, setReward] = useState(false);
 
-  const handleCorrect = () => setLit((value) => Math.min(5, value + 1));
+  const total = quiz.questions.length;
+
+  const handleCorrect = () => setLit((value) => Math.min(total, value + 1));
 
   const handleFinished = () => {
     sound.play('chest');
@@ -35,14 +37,14 @@ export const SchoolScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
       <div className={styles.stage}>
         <div className={styles.classroom} aria-hidden="true">
           <span className={styles.window} />
-          <span className={styles.board}>5 вопросов</span>
+          <span className={styles.board}>10 вопросов</span>
           <span className={styles.desk} />
           <span className={styles.deskMid} />
           <span className={styles.deskRight} />
         </div>
         <div className={styles.garland}>
           <span className={styles.wire} aria-hidden="true" />
-          {Array.from({ length: 5 }, (_, index) => (
+          {Array.from({ length: total }, (_, index) => (
             <span
               key={index}
               className={cls(styles.bulb, index < lit && styles.on)}
@@ -52,7 +54,7 @@ export const SchoolScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => 
           ))}
         </div>
         <p className="sr-only" aria-live="polite">
-          {bulbsLabel(lit)}
+          {bulbsLabel(lit, total)}
         </p>
         <div className={styles.dock}>
           {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}

@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { COPY } from '../data/copy';
-import { QUIZZES } from '../data/questions';
+import { PLAYER_CARDS } from '../data/players';
+import { PlayerPortrait } from '../components/PlayerPortraits';
 import { QuizEngine } from '../components/QuizEngine';
 import { RewardModal } from '../components/RewardModal';
 import { SceneFrame } from '../components/SceneFrame';
+import { SkateGame } from '../components/SkateGame';
 import { useSound } from '../hooks/useSound';
-import { cls } from '../utils/cls';
 import styles from './HockeyScene.module.css';
 
 type SceneProps = {
@@ -14,56 +15,63 @@ type SceneProps = {
   onComplete: () => void;
 };
 
-const quiz = QUIZZES.hockey;
-
 export const HockeyScene = ({ alreadyDone, onExit, onComplete }: SceneProps) => {
   const sound = useSound();
-  const [shotKey, setShotKey] = useState(0);
-  const [reward, setReward] = useState(false);
+  const [phase, setPhase] = useState<'cards' | 'skate' | 'reward'>('cards');
 
-  const handleCorrect = () => setShotKey((value) => value + 1);
+  const handleCardsDone = () => setPhase('skate');
 
-  const handleFinished = () => {
-    sound.play('chest');
+  const handleGoal = useCallback(() => {
+    sound.play('correct');
     sound.play('reward');
     onComplete();
-    setReward(true);
-  };
+    setPhase('reward');
+  }, [onComplete, sound]);
 
   return (
-    <SceneFrame kicker={quiz.kicker} title={quiz.title} subtitle={quiz.subtitle} onBack={onExit}>
-      <div className={styles.stage}>
-        <div className={styles.arena} aria-hidden="true">
-          <span className={styles.lights}>
-            <i />
-            <i />
-            <i />
-          </span>
-          <div className={styles.rink}>
-            <span className={styles.blueLineLeft} />
-            <span className={styles.blueLineRight} />
-            <span className={styles.centerLine} />
-            <span className={styles.circleLeft} />
-            <span className={styles.circleRight} />
-            <span className={styles.faceoff} />
-            <span className={styles.goalLeft} />
-            <span className={styles.goalRight} />
-            <span key={shotKey} className={cls(styles.puck, shotKey > 0 && styles.shot)} data-testid="puck" />
+    <SceneFrame
+      kicker="Ледовая арена"
+      title="МАРК, ПОКАЖИ, ЧТО ТЫ ЗНАЕШЬ О ХОККЕЕ!"
+      subtitle="Сначала пять карточек настоящих игроков. Потом лёд, помехи и ворота."
+      onBack={onExit}
+    >
+      {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
+      {phase === 'cards' && (
+        <div className={styles.stage}>
+          <div className={styles.crowd} aria-hidden="true">
+            <span className={styles.skaterA} />
+            <span className={styles.skaterB} />
+            <span className={styles.skaterC} />
+          </div>
+          <div className={styles.dock}>
+            <QuizEngine
+              questions={PLAYER_CARDS.map((card) => card.question)}
+              onCorrect={() => undefined}
+              onFinished={handleCardsDone}
+              finishLabel="НА ЛЁД!"
+              renderIntro={(index) => {
+                const card = PLAYER_CARDS[index];
+                if (!card) return null;
+                return (
+                  <article className={styles.card} data-testid={`player-card-${card.id}`}>
+                    <PlayerPortrait id={card.id} number={card.ask === 'number' ? null : card.number} />
+                    {card.ask !== 'name' && <p className={styles.playerName}>{card.name}</p>}
+                    {card.ask !== 'team' && <p>{card.team}</p>}
+                    {card.ask !== 'number' && <p>Номер {card.number}</p>}
+                  </article>
+                );
+              }}
+            />
           </div>
         </div>
-        <div className={styles.dock}>
-          {alreadyDone && <p className={styles.replay}>{COPY.replayNote}</p>}
-          {!reward && (
-            <QuizEngine questions={quiz.questions} onCorrect={handleCorrect} onFinished={handleFinished} />
-          )}
-        </div>
-      </div>
-      {reward && (
+      )}
+      {phase === 'skate' && <SkateGame onGoal={handleGoal} />}
+      {phase === 'reward' && (
         <RewardModal
-          rewardId={quiz.rewardId}
-          title={quiz.resultTitle}
-          text={quiz.resultText}
-          actionLabel={quiz.returnLabel}
+          rewardId="puck"
+          title="ГОЛ! МАРК — ЧЕМПИОН ЛЕДОВОЙ АРЕНЫ!"
+          text="Ты узнал игроков, обошёл помехи и забил. Золотая шайба твоя."
+          actionLabel="ВОЗВРАЩАЕМСЯ В ДЕРЕВНЮ"
           onAction={onExit}
         />
       )}

@@ -62,4 +62,4 @@ export const progressLabel = (count: number): string => `Пройдено исп
 export const questionLabel = (index: number, total: number): string =>
   `Вопрос ${index} из ${total}`;
 
-export const bulbsLabel = (count: number): string => `Горит лампочек: ${count} из 5`;
+export const bulbsLabel = (count: number, total: number): string => `Горит лампочек: ${count} из ${total}`;

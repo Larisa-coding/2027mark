@@ -1,0 +1,105 @@
+.rink {
+  position: relative;
+  height: calc(100dvh - 150px);
+  min-height: 420px;
+  margin: 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 18%),
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(255, 255, 255, 0.28) 16px 18px),
+    linear-gradient(180deg, #f7fbff, #9fd6ef 72%, #e7f4fb);
+  box-shadow:
+    inset 0 0 0 8px #f4fbff,
+    inset 0 0 0 14px #c44545;
+  touch-action: none;
+}
+
+.lights {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 8px;
+  height: 14px;
+  background:
+    radial-gradient(circle at 15% 50%, #fff1c4, transparent 60%),
+    radial-gradient(circle at 50% 50%, #fff1c4, transparent 60%),
+    radial-gradient(circle at 85% 50%, #fff1c4, transparent 60%);
+}
+
+.line {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  bottom: 8%;
+  width: 3px;
+  background: #c44545;
+}
+
+.cone,
+.npc,
+.skater,
+.net {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.cone {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(#ffb347, #c46a2a);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+}
+
+.npc,
+.skater {
+  width: 28px;
+  height: 36px;
+  border-radius: 10px 10px 6px 6px;
+}
+
+.npc {
+  background: #1d4e89;
+  box-shadow: inset 0 -10px 0 #e6c15a;
+}
+
+.skater {
+  background: #c44545;
+  box-shadow: inset 0 -10px 0 #ffd78a, 0 0 0 3px rgba(7, 18, 40, 0.35);
+  z-index: 2;
+}
+
+.net {
+  transform: none;
+  border: 3px solid #f7fbff;
+  border-right: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(255, 255, 255, 0.65) 6px 7px),
+    repeating-linear-gradient(0deg, transparent 0 6px, rgba(255, 255, 255, 0.65) 6px 7px);
+}
+
+.pad {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 48px);
+  gap: 6px;
+  z-index: 3;
+}
+
+.pad button {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 0;
+  background: rgba(7, 18, 40, 0.78);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+@media (max-width: 420px) {
+  .rink { margin: 4px; min-height: 460px; }
+  .pad { grid-template-columns: repeat(4, 44px); }
+}
