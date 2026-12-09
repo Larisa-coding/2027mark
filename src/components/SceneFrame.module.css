@@ -1,0 +1,40 @@
+.frame {
+  min-height: 100vh;
+  padding: 8px 10px 28px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-start;
+  padding: 8px 168px 12px 4px;
+  background: #0c1c38;
+}
+
+.titles {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.titles h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.4vw, 1.85rem);
+}
+
+.kicker {
+  margin: 0 0 4px;
+  color: var(--amber-2);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 1rem;
+}
