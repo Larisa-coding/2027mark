@@ -1,0 +1,86 @@
+.replay {
+  margin: 0 8px 8px;
+  color: var(--amber-2);
+  font-weight: 700;
+}
+
+.rink {
+  position: relative;
+  height: 200px;
+  margin: 8px;
+  border-radius: 90px;
+  overflow: hidden;
+  background:
+    linear-gradient(#f7fbff, transparent 28%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 255, 255, 0.35) 22px 24px),
+    linear-gradient(180deg, #e7f7ff, #8ecae6 55%, #f4fbff);
+  box-shadow: inset 0 0 0 8px rgba(180, 40, 40, 0.8);
+}
+
+.rink::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.goalLeft,
+.goalRight {
+  position: absolute;
+  top: 50%;
+  width: 46px;
+  height: 72px;
+  transform: translateY(-50%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.55) 5px 6px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, 0.55) 5px 6px);
+}
+
+.goalLeft {
+  left: 10px;
+  border: 3px solid #f4fbff;
+  border-left: 0;
+}
+
+.goalRight {
+  right: 10px;
+  border: 3px solid #f4fbff;
+  border-right: 0;
+}
+
+.faceoff {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+
+.puck {
+  position: absolute;
+  left: 22%;
+  top: 46%;
+  width: 28px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #555, #111 70%);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.shot {
+  animation: puck-shot 0.7s ease-in forwards;
+}
+
+@keyframes puck-shot {
+  to {
+    left: 78%;
+    top: 42%;
+    transform: scale(0.75);
+  }
+}
