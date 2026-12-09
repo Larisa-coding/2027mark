@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { SfxName } from '../types';
-import { TUNES, startTune } from '../audio/playlist';
+import { TRACKS } from '../audio/playlist';
 
 const MUTE_KEY = 'mark-new-year-muted';
 
@@ -94,6 +94,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   const ctxRef = useRef<AudioContext | null>(null);
   const masterRef = useRef<GainNode | null>(null);
   const musicRef = useRef<Stoppable | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const tuneIndexRef = useRef(0);
   const musicMutedRef = useRef(false);
   const [muted, setMuted] = useState(initialMuted);
@@ -121,30 +122,36 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const stopMusic = useCallback(() => {
-    musicRef.current?.stop();
+    audioRef.current?.pause();
     musicRef.current = null;
     setMusicOn(false);
   }, []);
 
   const startMusic = useCallback(() => {
     if (mutedRef.current || musicMutedRef.current || musicRef.current || !unlockedRef.current) return;
-    const ctx = ensure();
-    const master = masterRef.current;
-    const tune = TUNES[tuneIndexRef.current] ?? TUNES[0];
-    if (!ctx || !master || !tune) return;
-    try {
-      musicRef.current = startTune(ctx, master, tune);
+    const track = TRACKS[tuneIndexRef.current] ?? TRACKS[0];
+    if (!track) return;
+    const audio = audioRef.current ?? new Audio();
+    audioRef.current = audio;
+    audio.loop = true;
+    audio.volume = 0.55;
+    if (!audio.src.endsWith(track.src)) audio.src = track.src;
+    const handle: Stoppable = { stop: () => audio.pause() };
+    musicRef.current = handle;
+    void audio.play().then(() => {
+      if (musicRef.current !== handle) return;
       setMusicOn(true);
-    } catch {
+    }).catch(() => {
+      if (musicRef.current !== handle) return;
       musicRef.current = null;
       setMusicOn(false);
-    }
-  }, [ensure]);
+    });
+  }, []);
 
   const switchTune = useCallback(
     (direction: 1 | -1) => {
       unlockedRef.current = true;
-      const count = TUNES.length;
+      const count = TRACKS.length;
       tuneIndexRef.current = (tuneIndexRef.current + direction + count) % count;
       setTuneIndex(tuneIndexRef.current);
       stopMusic();
@@ -274,7 +281,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
     [stopMusic],
   );
 
-  const tuneName = TUNES[tuneIndex]?.name ?? TUNES[0]?.name ?? '';
+  const tuneName = TRACKS[tuneIndex]?.name ?? TRACKS[0]?.name ?? '';
   const api = useMemo<SoundApi>(
     () => ({
       muted,
